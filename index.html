@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Your Gift</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at top,#4b2a7b,#160c2c);color:#fff;font-family:system-ui,sans-serif;text-align:center}
+  h1{font-size:2rem;margin:0 16px 48px}
+  .gift{position:relative;width:180px;height:170px;border:0;background:none;padding:0;cursor:pointer;animation:bounce 1.6s infinite}
+  .box,.lid{position:absolute;left:0;right:0;background:#e63950}
+  .box{bottom:0;height:120px;border-radius:0 0 12px 12px}
+  .lid{top:20px;left:-10px;right:-10px;height:36px;border-radius:8px;background:#ff4d63;transition:transform .5s}
+  .box::after,.lid::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;background:#ffd34d}
+  .bow{position:absolute;top:-22px;left:50%;width:40px;height:30px;border:9px solid #ffd34d;border-radius:50% 50% 0 50%;box-sizing:border-box}
+  .bow.l{margin-left:-38px}
+  .bow.r{margin-left:-2px;border-radius:50% 50% 50% 0}
+  .open{animation:none}
+  .open .lid{transform:translateY(-70px) rotate(-18deg)}
+  p{margin-top:32px;font-size:1.1rem;opacity:.85}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+</style>
+</head>
+<body>
+  <h1>🎉 You've got a gift!</h1>
+  <button class="gift" id="gift" aria-label="Claim gift">
+    <span class="box"></span>
+    <span class="lid"><span class="bow l"></span><span class="bow r"></span></span>
+  </button>
+  <p>Tap the box to claim it</p>
+
+<script>
+  // PUT YOUR LINK HERE
+  const LINK = "https://www.roblox.com/share?code=6236babf86643c49920cf240997005f4&type=Server";
+
+  const gift = document.getElementById("gift");
+  gift.addEventListener("click", () => {
+    gift.classList.add("open");
+    setTimeout(() => { window.location.href = LINK; }, 700);
+  });
+  window.addEventListener("pageshow", () => gift.classList.remove("open"));
+</script>
+</body>
+</html>
